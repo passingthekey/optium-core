@@ -6,14 +6,14 @@ Published on Maven Central as `io.github.passingthekey:optium-core`.
 
 ```yaml
 libraries:
-  - io.github.passingthekey:optium-core:1.2.1
+  - io.github.passingthekey:optium-core:1.2.2
 ```
 
 ## API
 
 | Type | Description |
 |---|---|
-| `OptiumCore` | Entry point: `init(Plugin)` starts the shared runtime hooks, `newEngine(OptiumConfig)` creates an optimization engine. |
+| `OptiumCore` | Entry point: `newEngine(OptiumConfig)` creates an optimization engine; `newAdaptivePolicy(AdaptivePolicy.Settings)` creates a policy. |
 | `OptiumConfig` | Configuration schema: defaults, JSON load/save, validation and accessors for every tuning option. |
 | `OptimizationEngine` | Smooths tick-time samples and produces a `TuningPlan` (view/simulation distances, reduction steps, pacing multiplier). |
 | `AdaptivePolicy` | The adaptive state machine: retreat/recovery thresholds, sample counters and distance bounds. |
@@ -23,7 +23,6 @@ libraries:
 ## Usage
 
 ```java
-OptiumCore.init(this);
 OptiumConfig config = OptiumConfig.load(getDataFolder().toPath().resolve("optium.json"));
 OptimizationEngine engine = OptiumCore.newEngine(config);
 
